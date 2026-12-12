@@ -1,6 +1,6 @@
 import type { Db } from "mongodb";
 
-import clientPromise from "@/lib/mongodb";
+import getMongoClient from "@/lib/mongodb";
 
 /**
  * Base de datos usada por la aplicación (`app/api/pets/route.ts` ya la utiliza).
@@ -14,6 +14,6 @@ export const DATABASE_NAME = "petcare";
  * handle sin coste adicional.
  */
 export async function getDatabase(): Promise<Db> {
-  const client = await clientPromise;
+  const client = await getMongoClient();
   return client.db(DATABASE_NAME);
 }

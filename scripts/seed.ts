@@ -28,7 +28,7 @@ import {
   type ServiceDocument,
 } from "@/lib/models";
 import { getDatabase } from "@/lib/repositories/database";
-import clientPromise from "@/lib/mongodb";
+import { closeMongoConnection } from "@/lib/mongodb";
 
 /**
  * Categorías del catálogo del frontend (`lib/services.ts`,
@@ -871,13 +871,9 @@ async function main(): Promise<void> {
 }
 
 main()
-  .then(async () => {
-    const client = await clientPromise;
-    await client.close();
-  })
+  .then(closeMongoConnection)
   .catch(async (error: unknown) => {
     console.error("El seed falló:", error);
     process.exitCode = 1;
-    const client = await clientPromise;
-    await client.close();
+    await closeMongoConnection();
   });
