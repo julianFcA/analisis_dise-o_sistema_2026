@@ -4,13 +4,16 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/current-user";
 import type { PublicUser } from "@/lib/auth/public-user";
 
-type SurgerySession =
-  | { user: PublicUser; userId: ObjectId; response?: never }
-  | { user: PublicUser; providerId: ObjectId; response?: never }
-  | { user?: never; response: NextResponse };
+type SurgerySessionError = { response: NextResponse };
 type AuthenticatedUser =
-  | { user: PublicUser; response?: never }
-  | { user?: never; response: NextResponse };
+  | { user: PublicUser }
+  | SurgerySessionError;
+export type SurgeryOwnerSession =
+  | { user: PublicUser; userId: ObjectId }
+  | SurgerySessionError;
+export type SurgeryProviderSession =
+  | { user: PublicUser; providerId: ObjectId }
+  | SurgerySessionError;
 
 function invalidSessionResponse() {
   console.error("Sesión de cirugías con un ObjectId inválido.");
@@ -38,9 +41,9 @@ async function authenticatedUser(): Promise<AuthenticatedUser> {
   return { user: result.user };
 }
 
-export async function requireSurgeryOwner(): Promise<SurgerySession> {
+export async function requireSurgeryOwner(): Promise<SurgeryOwnerSession> {
   const auth = await authenticatedUser();
-  if (auth.response) return { response: auth.response };
+  if ("response" in auth) return { response: auth.response };
   if (auth.user.role !== "owner") {
     return { response: roleRequiredResponse("owner") };
   }
@@ -52,9 +55,9 @@ export async function requireSurgeryOwner(): Promise<SurgerySession> {
   return { user: auth.user, userId: new ObjectId(auth.user.id) };
 }
 
-export async function requireSurgeryProvider(): Promise<SurgerySession> {
+export async function requireSurgeryProvider(): Promise<SurgeryProviderSession> {
   const auth = await authenticatedUser();
-  if (auth.response) return { response: auth.response };
+  if ("response" in auth) return { response: auth.response };
   if (auth.user.role !== "provider" || !auth.user.providerId) {
     return { response: roleRequiredResponse("provider") };
   }

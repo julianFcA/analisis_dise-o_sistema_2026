@@ -9,9 +9,10 @@ import Avatar from "@/components/ui/Avatar";
 import type { PublicUser } from "@/lib/auth/public-user";
 import type { UserRole } from "@/lib/models";
 
-/** Etiqueta visible del rol (hoy solo existe `owner`). */
+/** Etiquetas visibles para las cuentas propietarias y proveedoras. */
 const ROLE_LABELS: Record<UserRole, string> = {
   owner: "Propietario",
+  provider: "Proveedor",
 };
 
 /** Iniciales para el avatar: primera letra del nombre y del último apellido. */

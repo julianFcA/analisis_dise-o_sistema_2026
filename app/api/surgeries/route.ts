@@ -46,7 +46,7 @@ export async function GET() {
 /** POST /api/surgeries: un proveedor publica un procedimiento que ofrece. */
 export async function POST(request: Request) {
   const auth = await requireSurgeryProvider();
-  if (auth.response) return auth.response;
+  if ("response" in auth) return auth.response;
 
   const body = await readJsonBody(request);
   if (!body.ok) {

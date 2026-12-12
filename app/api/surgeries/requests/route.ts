@@ -23,7 +23,7 @@ export async function GET() {
   try {
     if (auth.user.role === "owner") {
       const owner = await requireSurgeryOwner();
-      if (owner.response) return owner.response;
+      if ("response" in owner) return owner.response;
       const requests = await findSurgeryRequestsByOwner(owner.userId);
       return NextResponse.json({
         requests: requests.map(toSurgeryRequestResponse),
@@ -61,7 +61,7 @@ export async function GET() {
 /** POST /api/surgeries/requests: reserva atómicamente un horario y queda pendiente. */
 export async function POST(request: Request) {
   const auth = await requireSurgeryOwner();
-  if (auth.response) return auth.response;
+  if ("response" in auth) return auth.response;
 
   const body = await readJsonBody(request);
   if (!body.ok) {

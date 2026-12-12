@@ -97,7 +97,7 @@ export async function PATCH(
   try {
     if (auth.user.role === "owner") {
       const owner = await requireSurgeryOwner();
-      if (owner.response) return owner.response;
+      if ("response" in owner) return owner.response;
       const parsed = parseOwnerSurgeryAction(body.data);
       if (!parsed.ok) {
         return NextResponse.json({ error: parsed.error }, { status: 403 });
@@ -123,7 +123,7 @@ export async function PATCH(
     }
 
     const provider = await requireSurgeryProvider();
-    if (provider.response) return provider.response;
+    if ("response" in provider) return provider.response;
     const parsed = parseProviderSurgeryUpdate(body.data);
     if (!parsed.ok) {
       return NextResponse.json({ error: parsed.error }, { status: 400 });
