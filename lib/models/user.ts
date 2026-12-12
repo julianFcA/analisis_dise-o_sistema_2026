@@ -1,7 +1,7 @@
 import type { ObjectId } from "mongodb";
 
 /** Roles permitidos para `users.role` (ver `docs/database.md` §4.5). */
-export const USER_ROLES = ["owner"] as const;
+export const USER_ROLES = ["owner", "provider"] as const;
 
 export type UserRole = (typeof USER_ROLES)[number];
 
@@ -23,6 +23,8 @@ export type UserDocument = {
   phone?: string;
   avatarUrl?: string;
   role: UserRole;
+  /** Cuenta proveedor vinculada administrativamente a `providers._id`. */
+  providerId?: ObjectId;
   createdAt: Date;
   updatedAt: Date;
 };

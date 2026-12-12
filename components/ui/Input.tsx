@@ -10,8 +10,10 @@ export type InputType =
   | "tel"
   | "url"
   | "search"
+  | "number"
   | "date"
-  | "time";
+  | "time"
+  | "datetime-local";
 
 export interface InputProps {
   /** Etiqueta visible (Bold 13 #173d39). */

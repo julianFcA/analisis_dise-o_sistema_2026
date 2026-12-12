@@ -13,6 +13,7 @@ export type PublicUser = {
   name: string;
   email: string;
   role: UserRole;
+  providerId?: string;
   phone?: string;
   avatarUrl?: string;
 };
@@ -28,6 +29,9 @@ export function toPublicUser(user: UserDocument): PublicUser {
 
   if (user.phone !== undefined) publicUser.phone = user.phone;
   if (user.avatarUrl !== undefined) publicUser.avatarUrl = user.avatarUrl;
+  if (user.providerId !== undefined) {
+    publicUser.providerId = user.providerId.toHexString();
+  }
 
   return publicUser;
 }

@@ -95,7 +95,7 @@ export default function AppLayout({ user, children }: AppLayoutProps) {
                 <NavigationItem
                   label={label}
                   href={href}
-                  active={pathname === href}
+                  active={pathname === href || pathname.startsWith(`${href}/`)}
                   tone="on-primary"
                   icon={<Icon aria-hidden="true" className="size-5" />}
                   trailing={
